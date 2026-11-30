@@ -10,7 +10,7 @@ async function upsertDemoUser(name: string, email: string, teamId: InstanceType<
   const user = await User.findOneAndUpdate(
     { email },
     { $set: { name, email, team: teamId, fitnessGoal } },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
+    { upsert: true, new: true, setDefaultsOnInsert: true, runValidators: true },
   );
   await Team.updateOne({ _id: teamId }, { $addToSet: { members: user._id } });
   return user;
